@@ -105,6 +105,7 @@ footer .fb{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--i
 <p class="lede">Twenty editable documents that give you the policies, registers and assessments behind the answers you
 give when a customer, a procurement team or your own board asks how you govern AI.</p>
 <div class="pricebar"><b>$99</b><span>USD · one payment · perpetual licence · 24 months of updates · 30-day refund</span></div>
+<p data-aw-essentials-offer hidden style="margin:.65rem 0"><a class="ilink" href="https://annexwright.gumroad.com/l/essentials/ESSENTIALS50"><strong>50% off Essentials: $49.50 with ESSENTIALS50</strong></a><br><small>Ends 12 December 2026 at 20:06 UTC. Applied at Gumroad checkout.</small></p>
 <div class="cta-row"><a class="btn btn-primary" href="https://annexwright.gumroad.com/l/essentials">Get Essentials — $99</a>
 <a class="btn btn-ghost" href="/iso-42001-crosswalk/">See a complete document free</a></div>
 
@@ -182,5 +183,29 @@ full refund. You keep the files.</div></details>
 <h2>Related</h2><div class="related"><a class="ilink" href="/professional/">Professional — the ISO 42001 set</a> <a class="ilink" href="/consultant/">Consultant — client delivery</a> <a class="ilink" href="/ai-security-questionnaire/">The 20 questionnaire questions</a> <a class="ilink" href="/ai-governance-evidence/">What sits behind an answer</a></div>
 </div></main>
 <footer><div class="wrap"><nav class="footer-links" aria-label="Footer navigation"><a href="/">Home</a><a href="/essentials/">Essentials</a><a href="/professional/">Professional</a><a href="/consultant/">Consultant</a><a href="/iso-42001-crosswalk/">Free crosswalk</a><a href="/#faq">FAQ</a></nav><span><span class="fb">Annexwright</span>AI Governance Toolkit — Edition 2026.1. Questions: <a class="ilink" href="mailto:hello@annexwright.com">hello@annexwright.com</a></span><span style="max-width:520px">Templates and guidance, not legal advice. ISO and IEC are trademarks of their respective organizations; Annexwright is not affiliated with, endorsed by or accredited by ISO, IEC or any certification body.</span></div></footer>
+<script>
+(() => {
+  const deadline = Date.parse('2026-12-12T20:06:00Z');
+  const normal = 'https://annexwright.gumroad.com/l/essentials';
+  const promo = 'https://annexwright.gumroad.com/l/essentials/ESSENTIALS50';
+  const notes = document.querySelectorAll('[data-aw-essentials-offer]');
+  const buttons = [...document.querySelectorAll('a[href="' + normal + '"]')].map(link => [link, link.textContent]);
+  let timer;
+  function syncOffer() {
+    clearTimeout(timer);
+    const remaining = deadline - Date.now();
+    const active = remaining > 0;
+    notes.forEach(note => { note.hidden = !active; });
+    buttons.forEach(([link, regularLabel]) => {
+      link.href = active ? promo : normal;
+      link.textContent = active ? 'Get Essentials for $49.50' : regularLabel;
+    });
+    if (active) timer = setTimeout(syncOffer, remaining);
+  }
+  document.addEventListener('visibilitychange', syncOffer);
+  window.addEventListener('pageshow', syncOffer);
+  syncOffer();
+})();
+</script>
 </body>
 </html>
