@@ -662,6 +662,7 @@
           <p class="who">Choose this when you need a practical AI governance baseline for one company.</p>
         </div>
         <div class="price"><span class="amt">$99</span><span class="cur">USD · one payment</span></div>
+<p data-aw-essentials-offer hidden style="margin:.65rem 0"><a class="ilink" href="https://annexwright.gumroad.com/l/essentials/ESSENTIALS50"><strong>50% off Essentials: $49.50 with ESSENTIALS50</strong></a><br><small>Ends 12 December 2026 at 20:06 UTC. Applied at Gumroad checkout.</small></p>
         <div class="spacer"></div>
         <details>
           <summary>What's included</summary>
@@ -857,5 +858,29 @@
 </footer>
 
 <script src="/assets/blueprint.js" defer></script>
+<script>
+(() => {
+  const deadline = Date.parse('2026-12-12T20:06:00Z');
+  const normal = 'https://annexwright.gumroad.com/l/essentials';
+  const promo = 'https://annexwright.gumroad.com/l/essentials/ESSENTIALS50';
+  const notes = document.querySelectorAll('[data-aw-essentials-offer]');
+  const buttons = [...document.querySelectorAll('a[href="' + normal + '"]')].map(link => [link, link.textContent]);
+  let timer;
+  function syncOffer() {
+    clearTimeout(timer);
+    const remaining = deadline - Date.now();
+    const active = remaining > 0;
+    notes.forEach(note => { note.hidden = !active; });
+    buttons.forEach(([link, regularLabel]) => {
+      link.href = active ? promo : normal;
+      link.textContent = active ? 'Get Essentials for $49.50' : regularLabel;
+    });
+    if (active) timer = setTimeout(syncOffer, remaining);
+  }
+  document.addEventListener('visibilitychange', syncOffer);
+  window.addEventListener('pageshow', syncOffer);
+  syncOffer();
+})();
+</script>
 </body>
 </html>
